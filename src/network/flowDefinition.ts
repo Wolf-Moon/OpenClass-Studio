@@ -1,0 +1,105 @@
+import type { ComponentDefinition } from '../components/model.js';
+export function flowDefinition(): ComponentDefinition {
+  return {
+    componentSchemaVersion: '1.0.0',
+    componentId: 'org.openclass.network.flow',
+    componentVersion: '1.0.0',
+    componentKind: 'composite',
+    name: '学生分支活动',
+    description: '教师统一开始和结束，可让小组进入指定路线、由小组选择任务，或让学生自由阅读；教师翻页自动结束本环节。',
+    tags: ['联网', '分流', '隐藏页面'],
+    requiredCapabilities: ['network.flow.v1'],
+    size: { width: 640, height: 200 },
+    elements: [
+      {
+        id: 'flow',
+        type: 'rectangle',
+        x: 0,
+        y: 0,
+        width: 640,
+        height: 200,
+        rotation: 0,
+        opacity: 1,
+        visible: true,
+        locked: false,
+        zIndex: 0,
+        props: {
+          text: '学生分支活动 · 开始 / 结束',
+          fill: '#edf4ff',
+          stroke: '#315fcb',
+          strokeWidth: 1,
+          color: '#203555',
+          fontFamily: 'Arial',
+          fontSize: 24,
+          bold: false,
+          italic: false,
+          underline: false,
+          align: 'center',
+        },
+      },
+      {
+        id: 'flow-label', type: 'text', x: 24, y: 36, width: 592, height: 100,
+        rotation: 0, opacity: 1, visible: true, locked: false, zIndex: 1,
+        props: {text:'自主选择活动',fill:'#edf4ff',stroke:'#315fcb',strokeWidth:0,color:'#203555',fontFamily:'Arial',fontSize:28,bold:true,italic:false,underline:false,align:'center'},
+      },
+    ],
+    parameters: [
+      { key: 'flowId', label: '活动编号', type: 'shortText', default: 'branch-reading' },
+      { key: 'title', label: '活动标题', type: 'shortText', default: '自主选择活动' },
+      { key: 'allowChoice', label: '允许未分配的小组自选路线', type: 'boolean', default: false },
+      { key: 'sourceActivity', label: '领取结果来源 · 联网活动编号', type: 'shortText', default: '' },
+      { key: 'sourceField', label: '领取结果字段编号', type: 'shortText', default: '' },
+      { key: 'sourceFlow', label: '变量来源 · 先前分支活动编号', type: 'shortText', default: '' },
+      { key: 'sourceVariable', label: '来源变量（如 page.任务 或 global.角色）', type: 'shortText', default: '' },
+      { key: 'pages', label: '允许学生访问的页面', type: 'list', default: [] },
+    ],
+    bindings: [{parameter:'title',target:{elementId:'flow-label',path:'props.text'}}],
+    states: [],
+    interactions: [],
+    editor: {
+      version: 1,
+      title: '学生分支活动设置',
+      tabs: [
+        {
+          id: 'flow',
+          label: '分支活动',
+          groups: [
+            {
+              label: '活动',
+              fields: [
+                { key: 'flowId', label: '活动编号（每个环节不同）', kind: 'text' },
+                { key: 'title', label: '标题', kind: 'text' },
+                { key: 'allowChoice', label: '允许未分配的小组自选路线', kind: 'boolean' },
+                { key: 'sourceActivity', label: '领取结果来源 · 联网活动编号', kind: 'text' },
+                { key: 'sourceField', label: '领取结果字段编号', kind: 'text' },
+                { key: 'sourceFlow', label: '变量来源 · 先前分支活动编号', kind: 'text' },
+                { key: 'sourceVariable', label: '来源变量（如 page.任务 或 global.角色）', kind: 'text' },
+                {
+                  key: 'pages',
+                  label: '页面列表（第一项为学生初始页）',
+                  kind: 'list',
+                  fields: [
+                    { key: 'slideId', label: '页面', kind: 'slide' },
+                    { key: 'title', label: '学生看到的页面名', kind: 'text' },
+                    { key: 'route', label: '任务路线（同一路线填同名）', kind: 'text' },
+                    { key: 'match', label: '领取结果或变量等于（留空使用路线名）', kind: 'text' },
+                    { key: 'publishVariable', label: '本页供后续分流的变量（如 page.任务，可留空）', kind: 'text' },
+                    { key: 'groupVariable', label: '按小组记录本页变量', kind: 'boolean' },
+                    { key: 'groups', label: '指定课堂小组（多个用逗号分隔，与课堂分组同名）', kind: 'text' },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    ai: {
+      version: 1,
+      summary: '小组任务分流和个人分支阅读入口',
+      usage:
+        'pages为[{slideId,title}]，引用已有隐藏页；可为每页填写route路线名、groups小组名。启用路线后每页均须归入路线。allowChoice默认false。优先按指定组，否则按sourceActivity/sourceField读取个人或小组已提交字段，或按sourceFlow/sourceVariable读取先前页面publishVariable记录的变量（groupVariable控制记录单位）。页面match指定匹配值，默认按路线名匹配。全留空沿用个人阅读。学生只能访问列表中的页面。教师换页会结束活动。首版阅读内容支持静态文字图片图形和手动音视频播放，支持对象单击updateData修改变量及variableText显示；个人变量在同一活动切页返回时保留，不与教师或其他学生同步。不执行对象动画、链接等其他交互。任务支持内置单题/多题投票、作品墙、便签墙、Scratch、录像墙；暂不支持自动启动自定义组件，不得发明flowLifecycle字段。',
+      examples: ['让学生选择故事页或投票页，并在教师翻页时召回。'],
+    },
+  };
+}

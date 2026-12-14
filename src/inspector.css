@@ -1,0 +1,37 @@
+@import "./inspectorDisclosures.css";
+.workspace:has(>.inspector){grid-template-columns:210px minmax(0,1fr) 320px}
+.inspector{padding:0;background:#f3f6fa;border-left:1px solid #dce3ee;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.inspector .inspector-header{height:auto;flex:none;display:block;padding:16px 14px 12px;background:#fff;border-bottom:1px solid #dce3ee;z-index:2}
+.inspector-header h3{font-size:17px;margin:0 0 4px;color:#20334e}
+.inspector-header>span{font-size:12px;color:#718096}
+.component-shortcuts{display:flex;gap:6px;margin-top:8px}
+.component-shortcuts button{flex:1;min-width:0;padding:6px 4px;font-size:13px;color:#285cae;border:1px solid #cbdaf3;background:#f2f6ff;border-radius:7px}
+.component-shortcuts button:hover{background:#e2ecff;border-color:#8baee9}
+.inspector-content .component-settings h3{margin:6px 0 8px;font-size:13px;overflow-wrap:anywhere}
+.inspector-content .component-settings section[aria-label="组件参数"]>button,.inspector-content .widget-settings>summary+button{width:100%;margin-right:0}
+.inspector-content{padding:12px;overflow:auto;min-height:0;scroll-padding:14px;scrollbar-gutter:stable}
+.inspector-search{margin-top:12px}
+.inspector-search-row{display:flex;position:relative;align-items:center}
+.inspector-search-row input{min-width:0;width:100%;padding:10px 32px 10px 10px;border:1px solid #cbd6e5;border-radius:8px;background:#f8fafd;font-size:12px}
+.inspector-search-row>button{position:absolute;right:2px;padding:5px 8px;border:0;background:transparent;font-size:20px}
+.property-search-results{max-height:240px;overflow:auto;margin-top:8px;display:grid;gap:4px}
+.property-search-results>small{padding:4px}
+.property-search-results>button{display:grid;text-align:left;gap:3px;padding:8px 10px;border-color:#e0e7f0}
+.property-search-results strong{font-size:13px;font-weight:600;margin:0}
+.property-search-results small{font-size:11px;white-space:normal}
+.inspector-content h4{font-size:13px;margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid #dce4ef;color:#365676}
+.inspector-content label{font-size:12px;color:#42536d;line-height:1.5;margin:10px 0}
+.inspector-content label:has(>input:is([type=checkbox],[type=radio])){display:flex;align-items:flex-start;gap:8px}
+.inspector-content input:is([type=checkbox],[type=radio]){width:16px;height:16px;flex-shrink:0;margin:2px 0;accent-color:#315fcb}
+.inspector-content :is(input,select,textarea){min-width:0;max-width:100%}
+.inspector-content button{font-size:12px;padding:7px 10px;min-height:32px;white-space:normal;margin:3px 4px 3px 0}
+.inspector-content button:hover:not(:disabled){border-color:#83a4d4;background:#edf4ff}
+.inspector-content p{font-size:12px;line-height:1.65;color:#718096;margin:8px 0}
+.inspector-content fieldset:not(.property-fields){min-width:0;border:1px solid #dce4ef;border-radius:8px;margin:10px 0;padding:10px}
+.inspector-content legend{font-size:12px;color:#59718e;padding:0 5px}
+.inspector-content .property-match{outline:2px solid #4386e8;outline-offset:3px;border-radius:5px;background:#eaf3ff}
+.inspector-content .selection-summary{font-size:11px;color:#6b7d94;margin:5px 0}
+.inspector-content .inspector-note{background:#fff8e8;border-left:3px solid #e8bd63;padding:8px;color:#7a633c}
+@media(max-width:1100px){.workspace:has(>.inspector){grid-template-columns:180px minmax(0,1fr) 280px}}
+
+.inspector-search-row input::-webkit-search-cancel-button{display:none}

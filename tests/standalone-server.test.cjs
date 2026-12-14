@@ -1,0 +1,24 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {startStandalone}=require('../electron/standalone-server.cjs');
+test('Node独立服务管理鉴权、导出课件连接、学生加入、关闭',async t=>{
+ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
+ const traceDirectory=await fs.mkdtemp(path.join(os.tmpdir(),'openclass-trace-test-'));
+ const app=await startStandalone({traceDirectory});t.after(async()=>{await app.close();await fs.rm(traceDirectory,{recursive:true,force:true});});
+ const u=new URL(app.url),token=u.hash.slice(1);u.hash='';
+ const admin=(kind,operation,payload,auth=token,origin=u.origin)=>fetch(u.origin+'/admin',{method:'POST',headers:{Authorization:'Bearer '+auth,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({kind,operation,payload})});
+ assert.equal((await admin('pairing',null,null,'')).status,401);
+ assert.equal((await admin('pairing',null,null,token,'https://evil.example')).status,403);
+ assert.equal((await (await admin('pairing')).json()).value,app.pairing);
+ assert.match(await (await fetch(u)).text(),/standalone-admin.js/);
+ assert.equal((await (await admin('ai','config')).json()).ok,true);
+ const [port,secret]=app.pairing.split(':');
+ const control=async(operation,request={})=>(await fetch('http://127.0.0.1:'+port+'/control',{method:'POST',headers:{Origin:'null',Authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify({operation,request})})).json();
+ const started=await control('start',{localOnly:true});assert.equal(started.active,true);assert.ok(started.joinLinks[0].qr);
+ const student=new URL(started.joinLinks[0].url);student.hash='';
+ assert.equal((await fetch(student)).status,200);
+ const response=await fetch(student.origin+'/api/join',{method:'POST',headers:{Origin:student.origin,'Content-Type':'application/json'},body:JSON.stringify({code:started.code,name:'独立服务器学生'})});
+ assert.equal(response.status,200);const joined=await response.json();assert.ok(joined);
+ assert.equal((await (await admin('manage','status')).json()).participants.length,1);
+ assert.equal((await control('stop')).active,false);
+});

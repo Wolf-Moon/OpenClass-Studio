@@ -1,0 +1,28 @@
+{
+  "tool": "openclass_preview",
+  "arguments": {
+    "plan": {
+      "expectedRevision": 0,
+      "operations": [
+        {
+          "id": "interaction.set",
+          "slideId": "REAL_SLIDE_ID",
+          "elementId": "REAL_SOURCE_ID",
+          "targetId": "REAL_TARGET_ID",
+          "word": "开关",
+          "mode": "animation",
+          "sequence": [
+            {
+              "preset": "appear"
+            },
+            {
+              "preset": "disappear"
+            }
+          ],
+          "completion": "restart"
+        }
+      ]
+    }
+  },
+  "note": "Inspect real IDs/revision and obtain editor approval. For a component hotspot replace word with inspected hotspotId; for image/shape source omit word."
+}

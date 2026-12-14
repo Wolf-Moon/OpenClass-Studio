@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 16,
+  "appVersion": "0.4.0-dev.1",
+  "projectId": "classification-json",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "name": "认识分类",
+      "background": "#ffffff",
+      "elements": [
+        {
+          "id": "lesson-title",
+          "type": "text",
+          "x": 120,
+          "y": 90,
+          "width": 1400,
+          "height": 120,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "认识分类依据",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          }
+        },
+        {
+          "id": "next-page",
+          "type": "text",
+          "x": 120,
+          "y": 300,
+          "width": 900,
+          "height": 100,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "讨论后点击这里查看提示",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          },
+          "action": {
+            "type": "page",
+            "target": "hint"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint",
+      "name": "提示",
+      "background": "#eef4ff",
+      "elements": [
+        {
+          "id": "hint-card",
+          "type": "component",
+          "x": 120,
+          "y": 120,
+          "width": 640,
+          "height": 400,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left",
+            "component": {
+              "version": "1.0.0",
+              "definitionId": "org.openclass.examples.card@1.0.0",
+              "overrides": {
+                "title": "想一想",
+                "answer": "先说明分类依据，再检查每一组。",
+                "button": "查看提示"
+              }
+            }
+          },
+          "name": "可揭示知识卡片"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "component-example-image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="
+  },
+  "componentDefinitions": {
+    "org.openclass.examples.card@1.0.0": {
+      "componentSchemaVersion": "1.0.0",
+      "componentId": "org.openclass.examples.card",
+      "componentVersion": "1.0.0",
+      "componentKind": "composite",
+      "name": "可揭示知识卡片",
+      "description": "可揭示知识卡片（可配置，无外部脚本）",
+      "tags": [
+        "教学"
+      ],
+      "size": {
+        "width": 640,
+        "height": 400
+      },
+      "elements": [
+        {
+          "id": "background",
+          "type": "rectangle",
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 400,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "text": "",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 28,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "x": 24,
+          "y": 20,
+          "width": 592,
+          "height": 60,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "课堂问题",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 28,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          }
+        },
+        {
+          "id": "picture",
+          "type": "image",
+          "x": 24,
+          "y": 90,
+          "width": 160,
+          "height": 140,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "text": "",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 28,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left",
+            "assetId": "component-example-image",
+            "fit": "contain"
+          }
+        },
+        {
+          "id": "answer",
+          "type": "text",
+          "x": 210,
+          "y": 95,
+          "width": 400,
+          "height": 190,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": false,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "答案内容",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 28,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          },
+          "animations": [
+            {
+              "direction": "left",
+              "version": 1,
+              "id": "answer-animation",
+              "name": "淡入",
+              "category": "enter",
+              "presetId": "fade-in",
+              "targetId": "answer",
+              "duration": 1000,
+              "delay": 0,
+              "trigger": "click",
+              "repeat": 1,
+              "tracks": [
+                {
+                  "property": "opacity",
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": 0,
+                      "easing": {
+                        "type": "linear"
+                      }
+                    },
+                    {
+                      "time": 1,
+                      "value": 1,
+                      "easing": {
+                        "type": "linear"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "enabled": true,
+              "order": 0,
+              "mode": "relative",
+              "end": "hold",
+              "color": "#ff8800"
+            }
+          ]
+        },
+        {
+          "id": "button",
+          "type": "text",
+          "x": 24,
+          "y": 310,
+          "width": 592,
+          "height": 60,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "显示 / 隐藏答案",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 28,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "key": "showTitle",
+          "label": "显示组件标题",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "title",
+          "label": "标题",
+          "type": "shortText",
+          "default": "课堂问题",
+          "maxLength": 120
+        },
+        {
+          "key": "image",
+          "label": "配图",
+          "type": "image",
+          "default": "component-example-image",
+          "required": true
+        },
+        {
+          "key": "answer",
+          "label": "答案",
+          "type": "longText",
+          "default": "答案内容",
+          "maxLength": 3000
+        },
+        {
+          "key": "button",
+          "label": "按钮文字",
+          "type": "shortText",
+          "default": "显示 / 隐藏答案"
+        },
+        {
+          "key": "theme",
+          "label": "主题色",
+          "type": "color",
+          "default": "#dce8ff"
+        },
+        {
+          "key": "animation",
+          "label": "答案动画",
+          "type": "animationRef",
+          "default": "answer-animation"
+        }
+      ],
+      "bindings": [
+        {
+          "parameter": "showTitle",
+          "target": {
+            "elementId": "title",
+            "path": "visible"
+          }
+        },
+        {
+          "parameter": "title",
+          "target": {
+            "elementId": "title",
+            "path": "props.text"
+          }
+        },
+        {
+          "parameter": "image",
+          "target": {
+            "elementId": "picture",
+            "path": "props.assetId"
+          }
+        },
+        {
+          "parameter": "answer",
+          "target": {
+            "elementId": "answer",
+            "path": "props.text"
+          }
+        },
+        {
+          "parameter": "button",
+          "target": {
+            "elementId": "button",
+            "path": "props.text"
+          }
+        },
+        {
+          "parameter": "theme",
+          "target": {
+            "elementId": "background",
+            "path": "props.fill"
+          }
+        }
+      ],
+      "states": [],
+      "interactions": [
+        {
+          "id": "reveal",
+          "source": {
+            "elementId": "button",
+            "event": "click"
+          },
+          "actions": [
+            {
+              "type": "toggleVisibility",
+              "targetElementId": "answer"
+            },
+            {
+              "type": "playAnimation",
+              "parameter": "animation"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

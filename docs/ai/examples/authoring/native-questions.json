@@ -1,0 +1,325 @@
+{
+  "assets": {},
+  "definition": {
+    "componentSchemaVersion": "1.0.0",
+    "componentId": "user.authoring-questions",
+    "componentVersion": "1.0.0",
+    "componentKind": "composite",
+    "name": "创作教材-不重复抽题",
+    "description": "教师可编辑题目列表，随机抽取后删除已抽项",
+    "tags": [
+      "示例"
+    ],
+    "size": {
+      "width": 440,
+      "height": 300
+    },
+    "elements": [
+      {
+        "id": "count",
+        "type": "text",
+        "x": 20,
+        "y": 20,
+        "width": 400,
+        "height": 70,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 0,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "双击编辑文字 OpenClass",
+          "fill": "#dce8ff",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 30,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      },
+      {
+        "id": "add",
+        "type": "text",
+        "x": 20,
+        "y": 120,
+        "width": 400,
+        "height": 70,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 1,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "抽一道题",
+          "fill": "#dbeafe",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 48,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      },
+      {
+        "id": "remaining",
+        "type": "text",
+        "x": 20,
+        "y": 210,
+        "width": 400,
+        "height": 60,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 2,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "双击编辑文字 OpenClass",
+          "fill": "#dce8ff",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 48,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      }
+    ],
+    "parameters": [
+      {
+        "key": "questions",
+        "label": "题库",
+        "type": "list",
+        "default": [
+          {
+            "id": "q1",
+            "prompt": "请说出一条观察依据"
+          },
+          {
+            "id": "q2",
+            "prompt": "请举出一个新的例子"
+          }
+        ]
+      }
+    ],
+    "bindings": [],
+    "states": [],
+    "requiredCapabilities": [
+      "data.v1"
+    ],
+    "collection": false,
+    "variables": [
+      {
+        "name": "remaining",
+        "type": "list",
+        "initial": [],
+        "parameter": "questions"
+      },
+      {
+        "name": "pickedIndex",
+        "type": "number",
+        "initial": 0
+      },
+      {
+        "name": "question",
+        "type": "dictionary",
+        "initial": {}
+      }
+    ],
+    "dataBindings": [
+      {
+        "elementId": "count",
+        "path": "props.text",
+        "value": {
+          "op": "if",
+          "args": [
+            {
+              "op": "has",
+              "args": [
+                {
+                  "variable": "question"
+                },
+                {
+                  "literal": "prompt"
+                }
+              ]
+            },
+            {
+              "op": "get",
+              "args": [
+                {
+                  "variable": "question"
+                },
+                {
+                  "literal": "prompt"
+                }
+              ]
+            },
+            {
+              "literal": "点击抽一道题"
+            }
+          ]
+        }
+      },
+      {
+        "elementId": "remaining",
+        "path": "props.text",
+        "value": {
+          "op": "concat",
+          "args": [
+            {
+              "literal": "剩余题目："
+            },
+            {
+              "op": "length",
+              "args": [
+                {
+                  "variable": "remaining"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "interactions": [
+      {
+        "id": "draw",
+        "source": {
+          "elementId": "add",
+          "event": "click"
+        },
+        "condition": {
+          "op": "gt",
+          "args": [
+            {
+              "op": "length",
+              "args": [
+                {
+                  "variable": "remaining"
+                }
+              ]
+            },
+            {
+              "literal": 0
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "updateData",
+            "variable": "pickedIndex",
+            "operation": "set",
+            "value": {
+              "op": "randomInt",
+              "args": [
+                {
+                  "literal": 0
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "length",
+                      "args": [
+                        {
+                          "variable": "remaining"
+                        }
+                      ]
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "updateData",
+            "variable": "question",
+            "operation": "set",
+            "value": {
+              "op": "get",
+              "args": [
+                {
+                  "variable": "remaining"
+                },
+                {
+                  "variable": "pickedIndex"
+                }
+              ]
+            }
+          },
+          {
+            "type": "updateData",
+            "variable": "remaining",
+            "operation": "remove",
+            "index": {
+              "variable": "pickedIndex"
+            }
+          }
+        ]
+      }
+    ],
+    "editor": {
+      "version": 1,
+      "title": "题库设置",
+      "tabs": [
+        {
+          "id": "content",
+          "label": "题库",
+          "groups": [
+            {
+              "label": "题目",
+              "fields": [
+                {
+                  "key": "questions",
+                  "label": "题目列表",
+                  "kind": "list",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "itemLabel": "prompt",
+                  "fields": [
+                    {
+                      "key": "id",
+                      "label": "编号",
+                      "kind": "text",
+                      "autoId": true
+                    },
+                    {
+                      "key": "prompt",
+                      "label": "题目",
+                      "kind": "textarea",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ai": {
+      "version": 1,
+      "summary": "不重复抽题",
+      "usage": "通过questions配置对象列表；本次运行抽完不再抽，离页重进恢复。",
+      "examples": [
+        "替换题库"
+      ]
+    }
+  }
+}

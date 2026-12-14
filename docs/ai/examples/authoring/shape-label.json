@@ -1,0 +1,35 @@
+{
+  "format": "openclass.shape",
+  "version": 1,
+  "id": "user.authoring-shape",
+  "name": "创作教材-图形组合",
+  "elements": [
+    {
+      "id": "f0927b2e-18f9-4f7e-b739-489305956326",
+      "type": "rectangle",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 220,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "zIndex": 0,
+      "props": {
+        "fill": "#dce8ff",
+        "stroke": "#315fcb",
+        "strokeWidth": 3,
+        "color": "#17233d",
+        "fontFamily": "Arial",
+        "fontSize": 48,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "align": "left"
+      },
+      "name": "矩形"
+    }
+  ],
+  "assets": {}
+}

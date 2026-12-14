@@ -1,0 +1,82 @@
+{
+  "tool": "openclass_preview",
+  "arguments": {
+    "plan": {
+      "expectedRevision": 0,
+      "operations": [
+        {
+          "id": "element.add",
+          "slideId": "REAL_SLIDE_ID",
+          "kind": "text",
+          "ref": "source",
+          "patch": {
+            "x": 120,
+            "y": 100,
+            "width": 1100,
+            "props": {
+              "text": "这是颜色的测试",
+              "fontSize": 64
+            }
+          }
+        },
+        {
+          "id": "text.style",
+          "slideId": "REAL_SLIDE_ID",
+          "elementId": "$source",
+          "text": "颜色",
+          "style": {
+            "color": "#ff0000"
+          }
+        },
+        {
+          "id": "text.style",
+          "slideId": "REAL_SLIDE_ID",
+          "elementId": "$source",
+          "text": "测试",
+          "style": {
+            "color": "#0000ff"
+          }
+        },
+        {
+          "id": "element.add",
+          "slideId": "REAL_SLIDE_ID",
+          "kind": "text",
+          "ref": "target",
+          "patch": {
+            "x": 120,
+            "y": 360,
+            "width": 800,
+            "props": {
+              "text": "点击才出现哦",
+              "fontSize": 64
+            }
+          }
+        },
+        {
+          "id": "interaction.set",
+          "slideId": "REAL_SLIDE_ID",
+          "elementId": "$source",
+          "targetId": "$target",
+          "word": "颜色",
+          "mode": "animation",
+          "preset": "fade-in",
+          "duration": 500
+        },
+        {
+          "id": "interaction.set",
+          "slideId": "REAL_SLIDE_ID",
+          "elementId": "$source",
+          "targetId": "$target",
+          "word": "测试",
+          "mode": "animation",
+          "append": true,
+          "duration": 500,
+          "preset": "line",
+          "direction": "right",
+          "amplitude": 120
+        }
+      ]
+    }
+  },
+  "note": "Replace slide ID and revision using live inspection. Editor approval required."
+}

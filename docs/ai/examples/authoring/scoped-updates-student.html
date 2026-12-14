@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<h2>我们的方案</h2>
+<label>方案内容 <textarea id="draft"></textarea></label>
+<p><button data-scope="group">同步本组草稿</button> <button data-scope="teacher">送给老师看</button>
+<button data-scope="team">发给大组互评</button> <button data-scope="class">公开展示</button></p>
+<p role="status" id="status"></p><h3>我能看到的更新</h3><ul id="inbox"></ul>
+<script>
+(async () => {
+  const {parameters} = await OpenClass.request('context'), id = parameters.activityId;
+  const net = (operation,payload={}) => OpenClass.request('network',{operation,payload:{id,...payload}});
+  const status = document.querySelector('#status'), inbox = document.querySelector('#inbox');
+  const names = {group:'本组',teacher:'教师',team:'大组',class:'全班'};
+  let generation = 0;
+  async function refresh() {
+    const call = ++generation;
+    const activity = await net('activity.read');
+    if (!activity.componentUpdatesVersion) throw Error('请连接支持分范围更新的课堂服务器');
+    const {updates} = await net('activity.updatesRead',{runId:activity.runId});
+    if (call !== generation) return;
+    inbox.replaceChildren(...updates.map(row => {
+      const li = document.createElement('li');
+      li.textContent = names[row.scope] + ' · ' + row.value;
+      return li;
+    }));
+  }
+  OpenClass.on(event => {
+    if (event.activityId === id && ['activity.contentUpdated','activity.changed','activity.audienceChanged','events.reset'].includes(event.type))
+      refresh().catch(e=>status.textContent=e.message);
+  });
+  for (const button of document.querySelectorAll('[data-scope]')) button.onclick = async () => {
+    try {
+      const {runId} = await net('activity.read');
+      const value = document.querySelector('#draft').value.trim();
+      if (!value) throw Error('请先写下方案');
+      await net('activity.updatePublish',{runId,key:'idea',scope:button.dataset.scope,value});
+      status.textContent = '已发送给' + names[button.dataset.scope];
+    } catch (e) { status.textContent = e.message; }
+  };
+  await refresh();
+})().catch(e=>document.querySelector('#status').textContent=e.message);
+</script></html>

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 16,
+  "appVersion": "0.4.0-dev.1",
+  "projectId": "minimal-json",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": [
+    {
+      "id": "page1",
+      "name": "起步",
+      "background": "#ffffff",
+      "elements": [
+        {
+          "id": "lesson-title",
+          "type": "text",
+          "x": 120,
+          "y": 90,
+          "width": 1400,
+          "height": 120,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "认识分类依据",
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {}
+}

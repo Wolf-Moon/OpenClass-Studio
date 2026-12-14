@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 15,
+  "appVersion": "0.4.0-dev.1",
+  "projectId": "model3d-observation-example",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": [
+    {
+      "id": "observe",
+      "name": "空间站观察",
+      "background": "#ecf1ef",
+      "elements": [
+        {
+          "id": "station",
+          "type": "component",
+          "x": 80,
+          "y": 150,
+          "width": 1440,
+          "height": 855,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left",
+            "component": {
+              "version": "1.0.0",
+              "definitionId": "user.model-viewer@1.4.1",
+              "overrides": {}
+            }
+          },
+          "name": "3D 模型观察台",
+          "eventBindings": [
+            {
+              "version": 1,
+              "trigger": "modelPoint",
+              "sourceId": "panel",
+              "completion": "restart",
+              "actions": [
+                {
+                  "type": "show",
+                  "targetId": "label-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "type": "text",
+          "x": 80,
+          "y": 35,
+          "width": 390,
+          "height": 90,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "空间站观察",
+            "fill": "transparent",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#143d46",
+            "fontFamily": "Arial",
+            "fontSize": 58,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "align": "center",
+            "cornerRadius": 10,
+            "textLayout": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "vertical": "middle"
+            }
+          },
+          "name": "空间站观察"
+        },
+        {
+          "id": "label-2",
+          "type": "text",
+          "x": 1550,
+          "y": 200,
+          "width": 305,
+          "height": 86,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "空间站全貌",
+            "fill": "#d6e7e2",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#194541",
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "align": "center",
+            "cornerRadius": 10,
+            "textLayout": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "vertical": "middle"
+            }
+          },
+          "name": "空间站全貌",
+          "eventBindings": [
+            {
+              "version": 1,
+              "trigger": "click",
+              "completion": "restart",
+              "actions": [
+                {
+                  "type": "modelView",
+                  "targetId": "station",
+                  "viewId": "home"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-3",
+          "type": "text",
+          "x": 1550,
+          "y": 316,
+          "width": 305,
+          "height": 86,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 3,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "太阳翼",
+            "fill": "#d6e7e2",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#194541",
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "align": "center",
+            "cornerRadius": 10,
+            "textLayout": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "vertical": "middle"
+            }
+          },
+          "name": "太阳翼",
+          "eventBindings": [
+            {
+              "version": 1,
+              "trigger": "click",
+              "completion": "restart",
+              "actions": [
+                {
+                  "type": "modelView",
+                  "targetId": "station",
+                  "viewId": "panel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-4",
+          "type": "text",
+          "x": 1550,
+          "y": 432,
+          "width": 305,
+          "height": 86,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 4,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "对接口",
+            "fill": "#d6e7e2",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#194541",
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "align": "center",
+            "cornerRadius": 10,
+            "textLayout": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "vertical": "middle"
+            }
+          },
+          "name": "对接口",
+          "eventBindings": [
+            {
+              "version": 1,
+              "trigger": "click",
+              "completion": "restart",
+              "actions": [
+                {
+                  "type": "modelView",
+                  "targetId": "station",
+                  "viewId": "dock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-5",
+          "type": "text",
+          "x": 1550,
+          "y": 548,
+          "width": 305,
+          "height": 86,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 5,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "拆分观察",
+            "fill": "#d6e7e2",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#194541",
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "align": "center",
+            "cornerRadius": 10,
+            "textLayout": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "vertical": "middle"
+            }
+          },
+          "name": "拆分观察",
+          "eventBindings": [
+            {
+              "version": 1,
+              "trigger": "click",
+              "completion": "restart",
+              "actions": [
+                {
+                  "type": "modelView",
+                  "targetId": "station",
+                  "viewId": "parts"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-6",
+          "type": "text",
+          "x": 1540,
+          "y": 735,
+          "width": 345,
+          "height": 150,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 6,
+          "props": {
+            "legacyTextLayout": false,
+            "text": "太阳翼 · 将光能转化为电能",
+            "fill": "#ffedc5",
+            "stroke": "#315fcb",
+            "strokeWidth": 0,
+            "color": "#654925",
+            "fontFamily": "Arial",
+            "fontSize": 28,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "align": "center",
+            "cornerRadius": 10,
+            "textLayout": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "vertical": "middle"
+            },
+            "initiallyHidden": true
+          },
+          "name": "太阳翼 · 将光能转化为电能"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "name": "空间站观察"
+}

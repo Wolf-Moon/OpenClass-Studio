@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><h2>方案草稿与互评</h2>
+<p><button id="publish">发布活动</button> <button id="teams">将当前小组合为一个互评大组</button> <button id="read">查看收件</button></p>
+<p id="status" role="status"></p><ul id="inbox"></ul>
+<script>(async()=>{
+  const {parameters}=await OpenClass.request('context'),id=parameters.activityId;
+  const net=(operation,payload={})=>OpenClass.request('network',{operation,payload:{id,...payload}});
+  const button=(key,fn)=>document.getElementById(key).onclick=()=>fn().catch(e=>statusBox.textContent=e.message);
+  const statusBox=document.getElementById('status'),inbox=document.getElementById('inbox');
+  let generation=0;
+  async function read(){
+    const call=++generation,{runId}=await net('activity.read');
+    const {updates}=await net('activity.updatesRead',{runId});
+    if(call!==generation)return;
+    inbox.replaceChildren(...updates.map(r=>{const li=document.createElement('li');li.textContent=(r.scope==='teacher'?'教师收件':'全班展示')+' · '+r.value;return li}));
+  }
+  button('publish',async()=>{
+    const a=await net('activity.publish',{title:parameters.title,mode:'group',fields:[{id:'summary',type:'text',label:'小结',required:false}]});
+    if(!a.componentUpdatesVersion)throw Error('请升级课堂服务器');
+    if(!a.studentView)await net('activity.setView',{parameters:{activityId:id},html:"\u003c!doctype html>\u003chtml lang=\"zh-CN\">\u003cmeta charset=\"utf-8\">\n\u003ch2>我们的方案\u003c/h2>\n\u003clabel>方案内容 \u003ctextarea id=\"draft\">\u003c/textarea>\u003c/label>\n\u003cp>\u003cbutton data-scope=\"group\">同步本组草稿\u003c/button> \u003cbutton data-scope=\"teacher\">送给老师看\u003c/button>\n\u003cbutton data-scope=\"team\">发给大组互评\u003c/button> \u003cbutton data-scope=\"class\">公开展示\u003c/button>\u003c/p>\n\u003cp role=\"status\" id=\"status\">\u003c/p>\u003ch3>我能看到的更新\u003c/h3>\u003cul id=\"inbox\">\u003c/ul>\n\u003cscript>\n(async () => {\n  const {parameters} = await OpenClass.request('context'), id = parameters.activityId;\n  const net = (operation,payload={}) => OpenClass.request('network',{operation,payload:{id,...payload}});\n  const status = document.querySelector('#status'), inbox = document.querySelector('#inbox');\n  const names = {group:'本组',teacher:'教师',team:'大组',class:'全班'};\n  let generation = 0;\n  async function refresh() {\n    const call = ++generation;\n    const activity = await net('activity.read');\n    if (!activity.componentUpdatesVersion) throw Error('请连接支持分范围更新的课堂服务器');\n    const {updates} = await net('activity.updatesRead',{runId:activity.runId});\n    if (call !== generation) return;\n    inbox.replaceChildren(...updates.map(row => {\n      const li = document.createElement('li');\n      li.textContent = names[row.scope] + ' · ' + row.value;\n      return li;\n    }));\n  }\n  OpenClass.on(event => {\n    if (event.activityId === id && ['activity.contentUpdated','activity.changed','activity.audienceChanged','events.reset'].includes(event.type))\n      refresh().catch(e=>status.textContent=e.message);\n  });\n  for (const button of document.querySelectorAll('[data-scope]')) button.onclick = async () => {\n    try {\n      const {runId} = await net('activity.read');\n      const value = document.querySelector('#draft').value.trim();\n      if (!value) throw Error('请先写下方案');\n      await net('activity.updatePublish',{runId,key:'idea',scope:button.dataset.scope,value});\n      status.textContent = '已发送给' + names[button.dataset.scope];\n    } catch (e) { status.textContent = e.message; }\n  };\n  await refresh();\n})().catch(e=>document.querySelector('#status').textContent=e.message);\n\u003c/script>\u003c/html>\n"});
+    statusBox.textContent='学生可以开始写方案了';await read();
+  });
+  button('teams',async()=>{
+    const {runId}=await net('activity.read'),members=await net('group.list');
+    const groups=[...new Set(members.map(m=>m.groupId))];
+    if(!groups.length)throw Error('请学生先加入课堂');
+    await net('activity.setTeams',{runId,teams:[{id:'review',groups}]});statusBox.textContent='当前小组已加入互评大组';
+  });
+  button('read',read);
+  OpenClass.on(e=>{if(e.activityId===id&&['activity.contentUpdated','activity.changed'].includes(e.type))read().catch(err=>statusBox.textContent=err.message)});
+})().catch(e=>document.getElementById('status').textContent=e.message);</script></html>

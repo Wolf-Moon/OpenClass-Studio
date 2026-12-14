@@ -1,0 +1,158 @@
+[
+  {
+    "file": "3D模型观察台.occomp",
+    "name": "3D 模型观察台",
+    "id": "user.model-viewer",
+    "version": "1.4.1"
+  },
+  {
+    "file": "网页投射-1.0.1.occomp",
+    "name": "网页投射",
+    "id": "user.html-projection",
+    "version": "1.0.1"
+  },
+  {
+    "file": "星河琉璃露-1.1.0.occomp",
+    "name": "星河琉璃露",
+    "id": "user.star-jelly",
+    "version": "1.1.0"
+  },
+  {
+    "file": "滚动电影胶片-1.1.1.occomp",
+    "name": "滚动电影胶片",
+    "id": "user.e832fd17-1de2-4e86-8d42-d543b59a212b",
+    "version": "1.1.1"
+  },
+  {
+    "file": "可绑定视频播放器.occomp",
+    "name": "参数播放器",
+    "id": "user.parameter-player",
+    "version": "1.0.0"
+  },
+  {
+    "file": "可调尺寸面板-修正.occomp",
+    "name": "可调尺寸面板",
+    "id": "user.size-adjustable-panel",
+    "version": "1.0.0"
+  },
+  {
+    "file": "可视化题目配置示例.occomp",
+    "name": "可视化题目配置示例",
+    "id": "user.editor-demo",
+    "version": "1.0.0"
+  },
+  {
+    "file": "多题投票-可视化配置.occomp",
+    "name": "多题投票（可视化配置）",
+    "id": "user.network-multi-vote-editor",
+    "version": "1.0.1"
+  },
+  {
+    "file": "可配置刮刮卡.occomp",
+    "name": "可配置刮刮卡（翻页保留状态）",
+    "id": "user.html-83a249fe-047d-444a-833f-1af7ac250ad2",
+    "version": "1.0.0"
+  },
+  {
+    "file": "用户刮刮卡答案框.occomp",
+    "name": "刮刮卡答案框",
+    "id": "user.html-20b2025e-67be-4c51-b0a6-4bfa926c7f92",
+    "version": "1.0.0"
+  },
+  {
+    "file": "图片标注与分类.occomp",
+    "name": "图片标注与分类实验室",
+    "id": "user.image-labeler",
+    "version": "1.0.0"
+  },
+  {
+    "file": "数独侦探.occomp",
+    "name": "数独侦探：竞速与证据推理",
+    "id": "user.sudoku-detective",
+    "version": "1.1.0"
+  },
+  {
+    "file": "数据结构任务示例.occomp",
+    "name": "数据结构任务示例",
+    "id": "user.data-tasks",
+    "version": "1.0.0"
+  },
+  {
+    "file": "课件变量监视器.occomp",
+    "name": "课件变量监视器",
+    "id": "user.host-variable-monitor",
+    "version": "1.0.0"
+  },
+  {
+    "file": "AI组件助手-知识卡片.occomp",
+    "name": "可揭示知识卡片",
+    "id": "user.assistant-card",
+    "version": "1.0.0"
+  },
+  {
+    "file": "组件助手-倒计时.occomp",
+    "name": "可设置倒计时",
+    "id": "user.countdown",
+    "version": "1.0.0"
+  },
+  {
+    "file": "v0.6-走进人工智能历史博物馆.occomp",
+    "name": "人工智能历史博物馆",
+    "id": "user.ai-history-museum",
+    "version": "1.0.0"
+  },
+  {
+    "file": "进阶VR全景套件.occomp",
+    "name": "进阶VR全景套件",
+    "id": "org.openclass.extension.advanced-vr",
+    "version": "2.0.0"
+  },
+  {
+    "file": "进阶全景探索.occomp",
+    "name": "进阶全景探索",
+    "id": "org.openclass.extension.guided-panorama",
+    "version": "1.0.0"
+  },
+  {
+    "file": "可揭示知识卡片.occomp",
+    "name": "可揭示知识卡片",
+    "id": "org.openclass.examples.card",
+    "version": "1.0.0"
+  },
+  {
+    "file": "联网多题投票-修正版.occomp",
+    "name": "联网多题投票",
+    "id": "user.network-multi-vote",
+    "version": "1.0.0"
+  },
+  {
+    "file": "字幕视频-兼容版-1.1.0.occomp",
+    "name": "字幕视频（兼容版）",
+    "id": "user.captioned-video",
+    "version": "1.1.0"
+  },
+  {
+    "file": "视频同步字幕-1.1.0.occomp",
+    "name": "视频同步字幕",
+    "id": "user.video-subtitles",
+    "version": "1.1.0"
+  },
+  {
+    "file": "全景课堂图片占位版-1.1.1.occomp",
+    "name": "全景课堂图片占位版",
+    "id": "user.panorama-classroom-pictures",
+    "version": "1.1.1"
+  },
+  {
+    "file": "360全景漫游-可导入副本.occomp",
+    "name": "360°全景漫游",
+    "id": "user.5a8c432c-b9ae-4571-a40c-6b219b60cc87",
+    "version": "1.0.0"
+  },
+  {
+    "file": "native-example.occomp",
+    "name": "联网接口检查示例",
+    "id": "user.network-interface-check",
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "students": [
+    {
+      "id": "g1",
+      "name": "预演学生甲",
+      "group": "甲组",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "id": "g2",
+      "name": "预演学生乙",
+      "group": "乙组"
+    },
+    {
+      "id": "g3",
+      "name": "预演学生丙",
+      "group": "丙组"
+    }
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "frame": "[data-teaching-widget] iframe",
+      "target": "#publish"
+    },
+    {
+      "role": "g1",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "fill",
+      "target": "#answer",
+      "value": "规则1"
+    },
+    {
+      "role": "g1",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "click",
+      "target": "#send"
+    },
+    {
+      "role": "g1",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "text",
+      "target": "#report",
+      "value": "提交成功"
+    },
+    {
+      "role": "g2",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "fill",
+      "target": "#answer",
+      "value": "规则2"
+    },
+    {
+      "role": "g2",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "click",
+      "target": "#send"
+    },
+    {
+      "role": "g2",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "text",
+      "target": "#report",
+      "value": "提交成功"
+    },
+    {
+      "role": "g3",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "fill",
+      "target": "#answer",
+      "value": "规则3"
+    },
+    {
+      "role": "g3",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "click",
+      "target": "#send"
+    },
+    {
+      "role": "g3",
+      "frame": "iframe[title=\"小组规则收集\"]",
+      "action": "text",
+      "target": "#report",
+      "value": "提交成功"
+    },
+    {
+      "action": "click",
+      "frame": "[data-teaching-widget] iframe",
+      "target": "#read"
+    },
+    {
+      "action": "text",
+      "frame": "[data-teaching-widget] iframe",
+      "target": "#report",
+      "value": "规则1"
+    },
+    {
+      "action": "text",
+      "frame": "[data-teaching-widget] iframe",
+      "target": "#report",
+      "value": "规则2"
+    },
+    {
+      "action": "text",
+      "frame": "[data-teaching-widget] iframe",
+      "target": "#report",
+      "value": "规则3"
+    }
+  ]
+}

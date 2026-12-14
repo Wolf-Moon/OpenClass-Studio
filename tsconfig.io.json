@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist-io",
+    "rootDir": "src",
+    "esModuleInterop": true
+  },
+  "include": [
+    "src/components/authoringContract.ts",
+    "src/components/htmlAuthoringProtocol.ts",
+    "src/ai/contract.ts",
+    "src/projectIO.ts",
+    "src/projectJson.ts",
+    "src/projectValidation.ts",
+    "src/model.ts",
+    "src/exporter.ts",
+    "src/animationPresets.ts",
+    "src/libraries/shapes.ts",
+    "src/libraries/animations.ts",
+    "src/components/builtins.ts",
+    "src/components/packageIO.ts",
+    "src/components/commands.ts",
+    "src/network/activitySnapshot.ts",
+    "src/offlineBundle.ts"
+  ]
+}

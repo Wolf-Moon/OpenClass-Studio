@@ -1,0 +1,43 @@
+{
+  "name": "可配置答案卡",
+  "parameters": [
+    {
+      "key": "answer",
+      "label": "答案",
+      "type": "longText",
+      "default": "教师可修改这段文字"
+    }
+  ],
+  "editor": {
+    "version": 1,
+    "title": "答案卡设置",
+    "tabs": [
+      {
+        "id": "content",
+        "label": "内容",
+        "groups": [
+          {
+            "label": "答案",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "答案",
+                "kind": "textarea"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "html": "<!doctype html><meta charset=\"utf-8\"><button id=\"reveal\">揭晓</button><p id=\"answer\" hidden></p><script>(async()=>{const api=OpenClass;const context=await api.request(\"context\");const answer=document.getElementById(\"answer\");answer.textContent=context.parameters.answer;answer.hidden=(await api.request(\"stateRead\",{key:\"revealed\"}))!==true;document.getElementById(\"reveal\").onclick=async()=>{await api.request(\"stateWrite\",{key:\"revealed\",value:true});answer.hidden=false;};})().catch(e=>{document.body.append(document.createTextNode(e.message));});</script>",
+  "assetReferences": [],
+  "ai": {
+    "version": 1,
+    "summary": "教师配置答案，点击揭晓并保留本次放映状态。",
+    "usage": "设置answer参数。stateRead/stateWrite按实例隔离；换页返回保留，刷新重新开始。",
+    "examples": [
+      "修改答案文字"
+    ]
+  }
+}

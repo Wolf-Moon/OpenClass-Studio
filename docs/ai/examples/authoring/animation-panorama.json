@@ -1,0 +1,32 @@
+{
+  "format": "openclass.animation",
+  "version": 1,
+  "id": "user.authoring-panorama",
+  "name": "创作教材-全景过渡",
+  "kind": "panorama",
+  "panorama": {
+    "style": "effect",
+    "duration": 1700,
+    "color": "#ffd173",
+    "radius": 22,
+    "rings": 5,
+    "center": "screen",
+    "x": 50,
+    "y": 50,
+    "zoom": 15,
+    "effect": {
+      "version": 1,
+      "kind": "dissolve",
+      "x": 50,
+      "y": 50,
+      "intensity": 50,
+      "count": 12,
+      "softness": 10,
+      "angle": 0,
+      "stagger": 35,
+      "seed": 1,
+      "color": "#ffd173",
+      "quality": "auto"
+    }
+  }
+}

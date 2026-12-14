@@ -1,0 +1,48 @@
+{
+  "format": "openclass.animation",
+  "version": 1,
+  "id": "user.authoring-fade",
+  "name": "创作教材-淡入",
+  "kind": "object",
+  "animations": [
+    {
+      "direction": "left",
+      "version": 1,
+      "id": "4c0596bf-7df0-47d4-8103-95b86cc383e8",
+      "name": "淡入",
+      "category": "enter",
+      "presetId": "fade-in",
+      "targetId": "preview",
+      "duration": 1000,
+      "delay": 0,
+      "trigger": "click",
+      "repeat": 1,
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": {
+                "type": "linear"
+              }
+            },
+            {
+              "time": 1,
+              "value": 1,
+              "easing": {
+                "type": "linear"
+              }
+            }
+          ]
+        }
+      ],
+      "enabled": true,
+      "order": 0,
+      "mode": "relative",
+      "end": "hold",
+      "color": "#ff8800"
+    }
+  ]
+}

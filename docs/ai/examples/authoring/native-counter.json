@@ -1,0 +1,164 @@
+{
+  "assets": {},
+  "definition": {
+    "componentSchemaVersion": "1.0.0",
+    "componentId": "user.authoring-counter",
+    "componentVersion": "1.0.0",
+    "componentKind": "composite",
+    "name": "创作教材-参数化计分器",
+    "description": "原生变量与教师配置面板",
+    "tags": [
+      "示例"
+    ],
+    "size": {
+      "width": 440,
+      "height": 220
+    },
+    "elements": [
+      {
+        "id": "count",
+        "type": "text",
+        "x": 20,
+        "y": 20,
+        "width": 400,
+        "height": 70,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 0,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "双击编辑文字 OpenClass",
+          "fill": "#dce8ff",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 30,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      },
+      {
+        "id": "add",
+        "type": "text",
+        "x": 20,
+        "y": 120,
+        "width": 400,
+        "height": 70,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 1,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "增加分数",
+          "fill": "#dbeafe",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 48,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      }
+    ],
+    "parameters": [
+      {
+        "key": "step",
+        "label": "每次增加",
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "bindings": [],
+    "states": [],
+    "requiredCapabilities": [
+      "data.v1"
+    ],
+    "collection": false,
+    "variables": [
+      {
+        "name": "count",
+        "type": "number",
+        "initial": 0
+      }
+    ],
+    "dataBindings": [
+      {
+        "elementId": "count",
+        "path": "props.text",
+        "value": {
+          "op": "concat",
+          "args": [
+            {
+              "literal": "当前分数："
+            },
+            {
+              "variable": "count"
+            }
+          ]
+        }
+      }
+    ],
+    "interactions": [
+      {
+        "id": "increment",
+        "source": {
+          "elementId": "add",
+          "event": "click"
+        },
+        "actions": [
+          {
+            "type": "updateData",
+            "variable": "count",
+            "operation": "increment",
+            "value": {
+              "parameter": "step"
+            }
+          }
+        ]
+      }
+    ],
+    "editor": {
+      "version": 1,
+      "title": "计分设置",
+      "tabs": [
+        {
+          "id": "content",
+          "label": "内容",
+          "groups": [
+            {
+              "label": "计分",
+              "fields": [
+                {
+                  "key": "step",
+                  "label": "每次增加",
+                  "kind": "number"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ai": {
+      "version": 1,
+      "summary": "点击增加分数",
+      "usage": "设置step参数；组件变量离页重置，不保存学生成绩。",
+      "examples": [
+        "每次增加3分"
+      ]
+    }
+  }
+}

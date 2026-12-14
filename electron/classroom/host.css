@@ -1,0 +1,44 @@
+.server-admin {
+  display: grid;
+  grid-template-columns: minmax(0, 830px) minmax(130px, 175px);
+  align-items: start;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  font-size: 16px;
+}
+.server-admin main { min-width: 0; max-width: none; margin: 0; padding: 20px; }
+.server-admin h1 { margin: 0; font-size: 25px; }
+.server-admin main > section {
+  border: 1px solid #d3dfef; border-radius: 10px; margin: 10px 0;
+  padding: 0 14px 12px; background: #fff; scroll-margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.server-admin main > section.folded { padding-bottom: 0; }
+.server-admin main > section.folded > :not(h2) { display: none; }
+.server-admin main > section > h2 { margin: 0; font-size: 17px; }
+.server-admin h2 > button {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; text-align: left; font-weight: 650; padding: 12px 0;
+  background: transparent; color: #1e416a;
+}
+.server-admin h2 > button::after {
+  content: ''; width: 7px; height: 7px; margin-right: 4px;
+  border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg);
+}
+.server-admin h2 > button[aria-expanded=false]::after { transform: rotate(-45deg); }
+.server-admin nav {
+  position: sticky; top: 16px; max-height: calc(100vh - 48px); overflow-y: auto;
+  background: white; padding: 12px; border-radius: 10px;
+}
+.server-admin nav strong { display: block; margin: 0 8px 6px; }
+.server-admin nav a { display: block; padding: 6px 8px; color: #285280; text-decoration: none; border-radius: 5px; }
+.server-admin nav a:hover, .server-admin nav [aria-current] { background: #e8f1ff; }
+.server-admin input[type=checkbox] { display: inline-block; width: auto; margin-right: 8px; }
+.server-admin fieldset, .server-admin select { min-width: 0; }
+@media (max-width: 600px) {
+  .server-admin { padding: 8px; gap: 8px; grid-template-columns: minmax(0,1fr) 92px; }
+  .server-admin main, .server-admin nav { padding: 8px; }
+  .server-admin nav { font-size: 14px; }
+  .server-admin nav a { padding: 6px 2px; }
+}

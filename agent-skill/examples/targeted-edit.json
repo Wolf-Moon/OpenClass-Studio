@@ -1,0 +1,8 @@
+{
+  "tool": "openclass_preview",
+  "arguments": {"plan": {"expectedRevision": 12, "operations": [
+    {"id":"asset.assign","slideId":"demo-slide","elementId":"demo-card","parameterKey":"image","assetId":"demo-illustration"},
+    {"id":"animation.set","slideId":"demo-slide","elementId":"demo-card","preset":"fade-in","duration":500}
+  ]}},
+  "note": "Fictional IDs: replace using live inspection. Requires instance/page scope, not parameter-only scope, because animation changes the instance. Preview and editor approval required."
+}

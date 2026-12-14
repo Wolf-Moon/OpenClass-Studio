@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 4,
+  "appVersion": "0.4.0-dev.1",
+  "projectId": "panorama-authoring-geometry",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": [
+    {
+      "id": "ee6cfc39-f484-4237-97a9-2d31693c034c",
+      "name": "全景热点放置与适配",
+      "background": "#ffffff",
+      "elements": [
+        {
+          "id": "panorama-observer",
+          "type": "component",
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left",
+            "component": {
+              "version": "1.0.0",
+              "definitionId": "org.openclass.builtin.panorama@1.0.0",
+              "overrides": {
+                "tour": {
+                  "version": 4,
+                  "initialSceneId": "scene-start",
+                  "scenes": [
+                    {
+                      "id": "scene-start",
+                      "name": "旋转观察四个方向标",
+                      "assetId": "grid",
+                      "description": "",
+                      "view": {
+                        "yaw": 0,
+                        "pitch": 0,
+                        "hfov": 90
+                      },
+                      "hotspots": [
+                        {
+                          "id": "surface",
+                          "name": "球面 · 完整匹配",
+                          "yaw": -24,
+                          "pitch": 10,
+                          "icon": "info",
+                          "color": "#315fcb",
+                          "size": 32,
+                          "visual": {
+                            "placement": "sphere",
+                            "width": 100,
+                            "height": 70,
+                            "distance": 10,
+                            "rotation": 25,
+                            "tiltX": 0,
+                            "tiltY": 0,
+                            "screenX": 80,
+                            "screenY": 78,
+                            "mask": "none",
+                            "points": [
+                              [
+                                0,
+                                0
+                              ],
+                              [
+                                100,
+                                0
+                              ],
+                              [
+                                100,
+                                100
+                              ],
+                              [
+                                0,
+                                100
+                              ]
+                            ],
+                            "feather": 0,
+                            "animation": "none",
+                            "duration": 2000,
+                            "videoLoop": true,
+                            "videoMuted": true,
+                            "videoAutoplay": true,
+                            "crop": {
+                              "fit": "contain",
+                              "zoom": 1,
+                              "x": 0,
+                              "y": 0
+                            }
+                          },
+                          "action": "info",
+                          "text": "球面 · 完整匹配",
+                          "appearance": "image",
+                          "iconAssetId": "arrow"
+                        },
+                        {
+                          "id": "facing",
+                          "name": "面向观众 · 拉伸",
+                          "yaw": 0,
+                          "pitch": 0,
+                          "icon": "info",
+                          "color": "#315fcb",
+                          "size": 32,
+                          "visual": {
+                            "placement": "billboard",
+                            "width": 100,
+                            "height": 70,
+                            "distance": 10,
+                            "rotation": 0,
+                            "tiltX": 0,
+                            "tiltY": 0,
+                            "screenX": 80,
+                            "screenY": 78,
+                            "mask": "none",
+                            "points": [
+                              [
+                                0,
+                                0
+                              ],
+                              [
+                                100,
+                                0
+                              ],
+                              [
+                                100,
+                                100
+                              ],
+                              [
+                                0,
+                                100
+                              ]
+                            ],
+                            "feather": 0,
+                            "animation": "none",
+                            "duration": 2000,
+                            "videoLoop": true,
+                            "videoMuted": true,
+                            "videoAutoplay": true,
+                            "crop": {
+                              "fit": "fill",
+                              "zoom": 1,
+                              "x": 0,
+                              "y": 0
+                            }
+                          },
+                          "action": "info",
+                          "text": "面向观众 · 拉伸",
+                          "appearance": "image",
+                          "iconAssetId": "arrow"
+                        },
+                        {
+                          "id": "plane",
+                          "name": "空间平面 · 裁剪匹配",
+                          "yaw": 24,
+                          "pitch": 10,
+                          "icon": "info",
+                          "color": "#315fcb",
+                          "size": 32,
+                          "visual": {
+                            "placement": "plane",
+                            "width": 100,
+                            "height": 70,
+                            "distance": 10,
+                            "rotation": -20,
+                            "tiltX": 0,
+                            "tiltY": 0,
+                            "screenX": 80,
+                            "screenY": 78,
+                            "mask": "none",
+                            "points": [
+                              [
+                                0,
+                                0
+                              ],
+                              [
+                                100,
+                                0
+                              ],
+                              [
+                                100,
+                                100
+                              ],
+                              [
+                                0,
+                                100
+                              ]
+                            ],
+                            "feather": 0,
+                            "animation": "none",
+                            "duration": 2000,
+                            "videoLoop": true,
+                            "videoMuted": true,
+                            "videoAutoplay": true,
+                            "crop": {
+                              "fit": "cover",
+                              "zoom": 1,
+                              "x": 0,
+                              "y": 0
+                            }
+                          },
+                          "action": "info",
+                          "text": "空间平面 · 裁剪匹配",
+                          "appearance": "image",
+                          "iconAssetId": "arrow"
+                        },
+                        {
+                          "id": "pinned",
+                          "name": "固定屏幕 · 完整匹配",
+                          "yaw": 0,
+                          "pitch": 0,
+                          "icon": "info",
+                          "color": "#315fcb",
+                          "size": 32,
+                          "visual": {
+                            "placement": "screen",
+                            "width": 100,
+                            "height": 70,
+                            "distance": 10,
+                            "rotation": 0,
+                            "tiltX": 0,
+                            "tiltY": 0,
+                            "screenX": 80,
+                            "screenY": 78,
+                            "mask": "none",
+                            "points": [
+                              [
+                                0,
+                                0
+                              ],
+                              [
+                                100,
+                                0
+                              ],
+                              [
+                                100,
+                                100
+                              ],
+                              [
+                                0,
+                                100
+                              ]
+                            ],
+                            "feather": 0,
+                            "animation": "none",
+                            "duration": 2000,
+                            "videoLoop": true,
+                            "videoMuted": true,
+                            "videoAutoplay": true,
+                            "crop": {
+                              "fit": "contain",
+                              "zoom": 1,
+                              "x": 0,
+                              "y": 0
+                            }
+                          },
+                          "action": "info",
+                          "text": "固定屏幕 · 完整匹配",
+                          "appearance": "image",
+                          "iconAssetId": "arrow"
+                        }
+                      ]
+                    }
+                  ],
+                  "drag": true,
+                  "zoom": true,
+                  "transition": "fade",
+                  "minYaw": -180,
+                  "maxYaw": 180,
+                  "minPitch": -90,
+                  "maxPitch": 90,
+                  "minHfov": 30,
+                  "maxHfov": 120
+                }
+              }
+            }
+          },
+          "name": "全景热点对照"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "grid": "data:image/png;base64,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",
+    "arrow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABQCAIAAAARP+ljAAABqElEQVR42u3dsU3DQAAF0OTkUdIhMQsFG1BQMANVZqCgYAMKysyBREebFVJTREJITuE453D39X4TKXGae/p3PttK1of9biW5KYYgO8Px5eb+zViE5ev9QYNN0QJYOliDx3O39JjxuZQGm6IFsAAWwAJYAAtgwAJYAAvgHnP7+AE437gXZsDhzIDDmQGHL8yAw6sMOJwZcDgz4HBmwOHMgMOZAYfvpoYZ3/l+eh6/uXnZ8ptu/Pl61yLwSdq/H2FujblU0T3rGLnmwjxU1P09ctzjvm6xJbW51NXV49baXBbSYtwIs21SOHNZrohK3MKmWYPDqww4nBlwOPNg4HrJvI0y4FhawOG0k9bgS24euPHw77oanEw79Sx6XhHVdzZt3bsOZQktui3QnjdFb162Ey89ntS92gMMPT52s+jglLq91N0WWjv/JOvo55msxlt76Vk0yy5oXYvO17UPTqYFHE4LOJwWcDgt4HBawOG0tkn5uhqcTAs4nBZwOK01OF8X8MrPCQtgASyABbAAFsCABbD0kmHK/8CLBgtgASzVsz7sd0ZBg6XX/AB5NaNAy3RhQgAAAABJRU5ErkJggg=="
+  },
+  "componentDefinitions": {
+    "org.openclass.builtin.panorama@1.0.0": {
+      "componentSchemaVersion": "1.0.0",
+      "componentId": "org.openclass.builtin.panorama",
+      "componentVersion": "1.0.0",
+      "componentKind": "built-in-reference",
+      "name": "360°全景漫游",
+      "description": "等距柱状全景、场景与球面热点；需要OpenClass Studio 0.6.0+受信任运行时。",
+      "tags": [
+        "全景",
+        "漫游"
+      ],
+      "size": {
+        "width": 960,
+        "height": 540
+      },
+      "elements": [],
+      "parameters": [
+        {
+          "key": "tour",
+          "label": "全景场景与热点",
+          "type": "panoramaTour",
+          "default": {
+            "version": 1,
+            "initialSceneId": "scene-start",
+            "scenes": [
+              {
+                "id": "scene-start",
+                "name": "场景1",
+                "assetId": "",
+                "description": "",
+                "view": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "hfov": 90
+                },
+                "hotspots": []
+              }
+            ],
+            "drag": true,
+            "zoom": true,
+            "transition": "fade",
+            "minYaw": -180,
+            "maxYaw": 180,
+            "minPitch": -90,
+            "maxPitch": 90,
+            "minHfov": 30,
+            "maxHfov": 120
+          }
+        }
+      ],
+      "bindings": [],
+      "states": [],
+      "interactions": [],
+      "requiredCapabilities": [
+        "panorama.v1"
+      ],
+      "panorama": {
+        "parameter": "tour",
+        "runtimeVersion": 1
+      }
+    }
+  },
+  "name": "全景热点放置与适配",
+  "assetNames": {
+    "grid": "panorama-grid.png",
+    "arrow": "panorama-arrow.png"
+  }
+}

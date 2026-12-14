@@ -1,0 +1,56 @@
+{
+  "format": "openclass.animation",
+  "version": 1,
+  "id": "user.authoring-transition",
+  "name": "创作教材-自定义翻页",
+  "kind": "transition",
+  "transition": {
+    "type": "custom",
+    "duration": 800,
+    "custom": {
+      "incoming": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 1,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "x",
+          "keys": [
+            {
+              "time": 0,
+              "value": 100
+            },
+            {
+              "time": 1,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "outgoing": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "time": 0,
+              "value": 1
+            },
+            {
+              "time": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

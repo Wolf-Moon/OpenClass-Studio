@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-11-17T07:44:37.493Z",
+  "nativeAndHtml": "real exported HTML",
+  "network": "real createActivities + browser scripts + injected transport adapter",
+  "verified": [
+    "component package roundtrip",
+    "native click updates variable",
+    "real timer completes",
+    "random questions do not repeat and empty pool stops",
+    "HTML context/state bridge",
+    "three animation package validators",
+    "shape validator",
+    "teacher publish student view",
+    "group submission",
+    "same requestId after lost reply",
+    "teacher reads answers",
+    "student cannot write shared"
+  ],
+  "notVerified": [
+    "real tablet or classroom LAN",
+    "network authentication transport end to end in these examples",
+    "all animation visual effects",
+    "old packaged EXE",
+    "rule-challenge full activity"
+  ]
+}

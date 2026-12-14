@@ -1,0 +1,63 @@
+{
+  "name": "小组 AI 能力测试",
+  "html": "<!doctype html><meta charset=\"utf-8\"><button id=\"publish\">发布小组 AI 测试活动</button><p id=\"info\"></p><script>document.getElementById(\"publish\").onclick=async()=>{try{const {parameters:p}=await OpenClass.request(\"context\"),id=p.activityId;const net=(operation,payload)=>OpenClass.request(\"network\",{operation,payload});await net(\"activity.publish\",{id,title:p.title,mode:\"group\",fields:[{id:\"answer\",type:\"text\",label:\"测试小结\",required:false}]});await net(\"activity.setView\",{id,parameters:{activityId:id},html:\"\\u003c!doctype html>\\u003chtml lang=\\\"zh-CN\\\">\\u003cmeta charset=\\\"utf-8\\\">\\u003cstyle>body{font:16px system-ui;color:#163557}label{display:block;margin:8px 0}button,textarea,select{font:inherit}pre{white-space:pre-wrap}\\u003c/style>\\n\\u003ch2>本组 AI 能力测试\\u003c/h2>\\n\\u003clabel>能力 \\u003cselect id=\\\"cap\\\">\\u003coption value=\\\"text\\\">文本理解\\u003c/option>\\u003coption value=\\\"vision\\\">看图描述\\u003c/option>\\u003coption value=\\\"ocr\\\">识别文字\\u003c/option>\\u003coption value=\\\"asr\\\">录音转文字\\u003c/option>\\u003coption value=\\\"tts\\\">文字朗读\\u003c/option>\\u003c/select>\\u003c/label>\\n\\u003clabel>问题或要朗读的文字 \\u003ctextarea id=\\\"promptText\\\">蓝色水杯，杯盖有一只小熊。请提取寻找线索。\\u003c/textarea>\\u003c/label>\\n\\u003clabel>图片或短录音 \\u003cinput type=\\\"file\\\" id=\\\"media\\\" accept=\\\"image/*,audio/*\\\">\\u003c/label>\\n\\u003cbutton id=\\\"go\\\">开始测试\\u003c/button> \\u003cbutton id=\\\"read\\\">查看本组记录\\u003c/button>\\n\\u003cpre id=\\\"result\\\" role=\\\"status\\\">\\u003c/pre>\\u003caudio id=\\\"sound\\\" controls hidden>\\u003c/audio>\\n\\u003cscript>\\n(async()=>{\\n const el=id=>document.getElementById(id),out=el('result');\\n const {parameters}=await OpenClass.request('context'),id=parameters.activityId;\\n const net=(operation,payload={})=>OpenClass.request('network',{operation,payload:{...payload,id}});\\n const states={queued:'排队中',running:'处理中',succeeded:'成功',failed:'失败'};\\n async function show(){\\n   const {runId}=await net('activity.read');\\n   const jobs=await net('activity.aiList',{runId});\\n   out.textContent=jobs.length?'':'本组还没有任务';\\n   el('sound').hidden=true;\\n   for(const j of jobs.slice(-5)){\\n     const r=await net('activity.aiRead',{runId,requestId:j.requestId});\\n     out.textContent+=[r.capability,states[r.status],r.result?.text||r.error||''].join(' · ')+'\\\\n';\\n     if(r.result?.audio){el('sound').src=r.result.audio;el('sound').hidden=false;}\\n   }\\n }\\n el('read').onclick=()=>show().catch(e=>out.textContent=e.message);\\n el('go').onclick=async()=>{\\n   el('go').disabled=true;\\n   try{\\n     const {runId,aiAllowed}=await net('activity.read'),capability=el('cap').value;\\n     if(!aiAllowed?.includes(capability))throw Error('请教师先在课堂管理页授权本活动');\\n     const p={runId,capability,requestId:'test-'+Date.now()+'-'+Math.random().toString(36).slice(2),text:el('promptText').value};\\n     if(['asr','ocr','vision'].includes(capability)){\\n       const file=el('media').files[0];if(!file)throw Error('请选择一张照片或一段录音');\\n       p.fileId=(await OpenClass.request('ai.upload',{file})).id;\\n     }\\n     await net('activity.aiStart',p);\\n     for(let i=0;i\\u003c120;i++){const j=await net('activity.aiRead',p);if(['succeeded','failed'].includes(j.status))break;out.textContent=states[j.status];await new Promise(r=>setTimeout(r,1500));}\\n     await show();\\n   }catch(e){out.textContent=e.message;}finally{el('go').disabled=false;}\\n };\\n await show();\\n})().catch(e=>document.getElementById('result').textContent=e.message);\\n\\u003c/script>\\u003c/html>\\r\\n\"});document.getElementById(\"info\").textContent=\"已发布，请在服务器管理页打开学生小组 AI 授权。\"}catch(e){document.getElementById(\"info\").textContent=e.message}}</script>",
+  "networkCapabilities": [
+    "network.activities.v1"
+  ],
+  "parameters": [
+    {
+      "key": "activityId",
+      "label": "活动编号（每个新活动使用不同编号）",
+      "type": "shortText",
+      "default": "group-ai-lab"
+    },
+    {
+      "key": "title",
+      "label": "活动标题",
+      "type": "shortText",
+      "default": "小组 AI 能力测试"
+    }
+  ],
+  "editor": {
+    "version": 1,
+    "title": "活动设置",
+    "tabs": [
+      {
+        "id": "content",
+        "label": "内容",
+        "groups": [
+          {
+            "label": "活动",
+            "fields": [
+              {
+                "key": "activityId",
+                "label": "活动编号",
+                "kind": "text"
+              },
+              {
+                "key": "title",
+                "label": "活动标题",
+                "kind": "text"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "collection": {
+    "version": 1,
+    "source": "activity",
+    "idParameter": "activityId",
+    "label": "小组测试小结"
+  },
+  "assetReferences": [],
+  "ai": {
+    "version": 1,
+    "summary": "按组测试教师授权的 AI 能力",
+    "usage": "连接课堂，发布活动，然后在服务器管理页授权。",
+    "examples": [
+      "修改活动标题"
+    ]
+  }
+}

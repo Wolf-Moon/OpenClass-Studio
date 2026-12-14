@@ -1,0 +1,19 @@
+{
+  "name": "自选课件页投射",
+  "html": "<!doctype html><meta charset=\"utf-8\"><button id=\"load\">读取课件页</button><div id=\"pages\"></div><button id=\"start\">投射选中页</button><button id=\"stop\">结束投射</button><output id=\"report\"></output><script>\nconst call=(operation,payload={})=>OpenClass.request('network',{operation,payload});\nasync function execute(fn){try{await fn()}catch(e){report.textContent=e.message}}\nload.onclick=()=>execute(async()=>{const result=await call('slides.list');pages.replaceChildren();for(const p of result.pages){const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.value=p.slideId;box.checked=p.slideId===result.currentSlideId;label.append(box,p.pageNumber+' · '+p.title);pages.append(label,document.createElement('br'));}report.textContent='请选择要投射的页面';});\nstart.onclick=()=>execute(async()=>{const slideIds=Array.from(pages.querySelectorAll(':checked'),e=>e.value);await call('slides.start',{slideIds});report.textContent='已投射 '+slideIds.length+' 页';});\nstop.onclick=()=>execute(async()=>{await call('slides.stop');report.textContent='投射已结束';});\n</script>",
+  "networkCapabilities": [
+    "network.slideProjection.v1"
+  ],
+  "size": {
+    "width": 460,
+    "height": 260
+  },
+  "ai": {
+    "version": 1,
+    "summary": "读取本课件页清单，按勾选结果向全班投射。",
+    "usage": "加入联网课堂后选择读取课件页，勾选页面并开始投射。",
+    "examples": [
+      "向学生推送第一和第三页资料"
+    ]
+  }
+}

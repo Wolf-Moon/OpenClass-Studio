@@ -1,0 +1,133 @@
+{
+  "definition": {
+    "componentSchemaVersion": "1.0.0",
+    "componentVersion": "1.0.0",
+    "componentKind": "composite",
+    "size": {
+      "width": 640,
+      "height": 440
+    },
+    "elements": [
+      {
+        "id": "score",
+        "type": "text",
+        "x": 20,
+        "y": 20,
+        "width": 600,
+        "height": 220,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 0,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "双击编辑文字 OpenClass",
+          "fill": "#dce8ff",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 48,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      },
+      {
+        "id": "next",
+        "type": "text",
+        "x": 20,
+        "y": 280,
+        "width": 600,
+        "height": 80,
+        "rotation": 0,
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "zIndex": 1,
+        "props": {
+          "legacyTextLayout": false,
+          "text": "检查文件接口",
+          "fill": "#dce8ff",
+          "stroke": "#315fcb",
+          "strokeWidth": 3,
+          "color": "#17233d",
+          "fontFamily": "Arial",
+          "fontSize": 48,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "align": "left"
+        }
+      }
+    ],
+    "tags": [
+      "开发接口"
+    ],
+    "bindings": [],
+    "states": [],
+    "componentId": "user.network-interface-check",
+    "name": "联网接口检查示例",
+    "description": "开发者测试用：调用文件列表，不是照片墙应用",
+    "requiredCapabilities": [
+      "data.v1",
+      "network.files.v1"
+    ],
+    "parameters": [
+      {
+        "key": "query",
+        "label": "查询参数",
+        "type": "dictionary",
+        "default": {
+          "channel": "default"
+        }
+      }
+    ],
+    "variables": [
+      {
+        "name": "reply",
+        "type": "dictionary",
+        "initial": {}
+      }
+    ],
+    "dataBindings": [
+      {
+        "elementId": "score",
+        "path": "props.text",
+        "value": {
+          "variable": "reply"
+        }
+      }
+    ],
+    "interactions": [
+      {
+        "id": "check",
+        "source": {
+          "elementId": "next",
+          "event": "click"
+        },
+        "actions": [
+          {
+            "type": "networkRequest",
+            "operation": "file.list",
+            "payload": {
+              "parameter": "query"
+            },
+            "resultVariable": "reply"
+          }
+        ]
+      }
+    ],
+    "ai": {
+      "version": 1,
+      "summary": "开发者联网接口探针",
+      "usage": "先在导出HTML中配对并开启课堂；点击调用file.list。query设置channel。所有部件仍可编辑。",
+      "examples": [
+        "检查课堂文件接口"
+      ]
+    }
+  },
+  "assets": {}
+}

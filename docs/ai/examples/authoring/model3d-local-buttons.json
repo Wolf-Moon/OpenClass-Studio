@@ -1,0 +1,39 @@
+[
+  {
+    "label": "伸出太阳翼",
+    "actions": [
+      "scene:clip-play:extend"
+    ]
+  },
+  {
+    "label": "暂停伸出",
+    "actions": [
+      "scene:clip-pause:extend"
+    ]
+  },
+  {
+    "label": "转动太阳翼",
+    "actions": [
+      "scene:clip-play:turn"
+    ]
+  },
+  {
+    "label": "暂停转动",
+    "actions": [
+      "scene:clip-pause:turn"
+    ]
+  },
+  {
+    "label": "复位",
+    "actions": [
+      "scene:reset"
+    ]
+  },
+  {
+    "label": "同时伸出并转动",
+    "actions": [
+      "scene:clip-play:extend",
+      "scene:clip-play:turn"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "expectedRevision": 0,
+  "operations": [
+    {
+      "id": "text.style",
+      "slideId": "SLIDE_ID_FROM_INSPECT",
+      "elementId": "ELEMENT_ID_FROM_INSPECT",
+      "text": "重点",
+      "occurrence": 2,
+      "style": {
+        "color": "#ff0000",
+        "fontSize": 48,
+        "bold": true,
+        "underline": true
+      }
+    }
+  ]
+}

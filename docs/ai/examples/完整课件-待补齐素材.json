@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 3,
+  "appVersion": "0.4.0-dev.1",
+  "projectId": "6793ea52-7a85-41ae-a296-732cdf60b640",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": [
+    {
+      "id": "a01619c7-c8c7-42e9-a29b-d4d16d30b973",
+      "name": "技术验证",
+      "background": "#ffffff",
+      "elements": [
+        {
+          "id": "27c8a2c7-2af0-4f1e-a9ee-7f73b3013b9a",
+          "type": "image",
+          "x": 120,
+          "y": 120,
+          "width": 320,
+          "height": 220,
+          "rotation": 0,
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 0,
+          "props": {
+            "fill": "#dce8ff",
+            "stroke": "#315fcb",
+            "strokeWidth": 3,
+            "color": "#17233d",
+            "fontFamily": "Arial",
+            "fontSize": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "align": "left",
+            "assetId": "photo"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "assetFiles": {
+    "photo": "校园.png"
+  }
+}

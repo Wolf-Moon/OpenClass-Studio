@@ -1,0 +1,194 @@
+.component-declarative-editor {
+  width: min(920px, 94vw);
+  height: min(850px, 92vh);
+  padding: 0;
+  border: 1px solid #b4c4d9;
+  border-radius: 12px;
+  background: #fff;
+  color: #20334f;
+  font: 15px/1.5 system-ui;
+  box-sizing: border-box;
+}
+.component-declarative-editor[open] {
+  display: flex;
+  flex-direction: column;
+}
+.component-declarative-editor::backdrop {
+  background: #172b4d66;
+}
+.component-declarative-editor > header,
+.component-declarative-editor > footer {
+  flex: none;
+  padding: 12px 20px;
+  background: #f1f5fb;
+  border-bottom: 1px solid #dbe3ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.component-declarative-editor > header h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.component-declarative-editor > header button {
+  font-size: 25px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.component-declarative-editor > nav {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  flex: none;
+  overflow: auto;
+}
+.component-declarative-editor [aria-selected='true'] {
+  background: #dceaff;
+  border-color: #5c83c9;
+}
+.component-declarative-editor .ce-content {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 12px 24px;
+}
+.component-declarative-editor details {
+  margin-bottom: 14px;
+}
+.component-declarative-editor summary {
+  font-weight: 600;
+  padding: 8px;
+  background: #eef3fa;
+  cursor: pointer;
+}
+.component-declarative-editor fieldset {
+  border: 1px solid #d5e0ee;
+  border-radius: 8px;
+  margin: 12px 0;
+  padding: 14px;
+  min-width: 0;
+}
+.component-declarative-editor legend {
+  font-weight: 600;
+}
+.component-declarative-editor .ce-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 25%) minmax(0, 1fr);
+  gap: 8px 14px;
+  align-items: center;
+  margin: 12px 0;
+}
+.component-declarative-editor .ce-field label {
+  margin: 0;
+}
+.component-declarative-editor .ce-field input:not([type='checkbox']),
+.component-declarative-editor select,
+.component-declarative-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #afbed3;
+  border-radius: 6px;
+  font: inherit;
+  min-width: 0;
+}
+.component-declarative-editor textarea {
+  min-height: 90px;
+}
+.component-declarative-editor .ce-check input {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0;
+  justify-self: start;
+}
+.component-declarative-editor .ce-help {
+  color: #5a6d86;
+  font-size: 13px;
+  grid-column: 2;
+}
+.component-declarative-editor button {
+  font: inherit;
+  border: 1px solid #b1c3da;
+  border-radius: 6px;
+  padding: 7px 12px;
+  background: #f5f8fd;
+  color: #244c83;
+  cursor: pointer;
+}
+.component-declarative-editor button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.component-declarative-editor .ce-item {
+  border: 1px solid #dbe3ed;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0;
+  background: #fafcff;
+}
+.component-declarative-editor .ce-item > header {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.component-declarative-editor .ce-item-actions {
+  display: flex;
+  gap: 5px;
+}
+.component-declarative-editor [draggable='true'] {
+  cursor: grab;
+}
+.component-declarative-editor > footer {
+  border-top: 1px solid #dbe3ee;
+  flex-wrap: wrap;
+}
+.component-declarative-editor > footer > div:last-child {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.component-declarative-editor [role='alert'] {
+  color: #a12323;
+  max-height: 100px;
+  overflow: auto;
+}
+.component-declarative-editor [role='alert'] p {
+  margin: 2px;
+}
+@media (max-width: 600px) {
+  .component-declarative-editor .ce-field {
+    grid-template-columns: 1fr;
+  }
+  .component-declarative-editor .ce-help {
+    grid-column: 1;
+  }
+  .component-declarative-editor .ce-content {
+    padding: 10px;
+  }
+}
+.component-declarative-editor .chat-message-style input[type='color'] {
+  height: 38px;
+  padding: 3px;
+  cursor: pointer;
+}
+@media (min-width: 850px) {
+  .component-declarative-editor .chat-message-style {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.9fr) minmax(360px, 1.1fr);
+    gap: 0 22px;
+    align-items: start;
+  }
+  .chat-message-style > section[aria-label='消息气泡预览'] {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: 0;
+  }
+  .chat-message-style > details {
+    grid-column: 2;
+    min-width: 0;
+  }
+}

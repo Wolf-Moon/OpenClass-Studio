@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "namespace": "openclass.transport.v1",
+  "operations": [
+    {
+      "operation": "collection.list",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "collection.export",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stickyWall.configure",
+      "capability": "network.stickyWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stickyWall.list",
+      "capability": "network.stickyWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stickyWall.submit",
+      "capability": "network.stickyWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stickyWall.move",
+      "capability": "network.stickyWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stickyWall.remove",
+      "capability": "network.stickyWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.publish",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.setView",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.resourceSet",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.resourceRead",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.studentView",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.list",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.read",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.control",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.submit",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.sharedUpdate",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.removeSubmission",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "activity.export",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "group.assign",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "group.list",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "group.rename",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "roster.list",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "roster.removeOffline",
+      "capability": "network.activities.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.catalog",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.source",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.fork",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.deleteRole",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.configure",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.configureTeams",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.policy",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.bind",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.open",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.list",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.submissions",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.submit",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.claim",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.release",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.heartbeat",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.accept",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.export",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.editor",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.resource",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "scratch.access",
+      "capability": "network.scratch.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.list",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.stopAll",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.invite",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.read",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.invitations",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.respond",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.frame",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.heartbeat",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "screenView.stop",
+      "capability": "network.screenView.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "liveWall.configure",
+      "capability": "network.liveWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "liveWall.list",
+      "capability": "network.liveWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "liveWall.begin",
+      "capability": "network.liveWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "liveWall.stop",
+      "capability": "network.liveWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "liveWall.heartbeat",
+      "capability": "network.liveWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "liveWall.close",
+      "capability": "network.liveWall.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "photoWall.configure",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "photoWall.list",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "photoWall.submit",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "capabilities",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "events",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "context",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.begin",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.append",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.finish",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.list",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.status",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.read",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.publish",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.remove",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.cancel",
+      "capability": "network.files.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "file.pickAndUpload",
+      "capability": "network.files.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "stream.begin",
+      "capability": "network.streams.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stream.append",
+      "capability": "network.streams.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stream.finish",
+      "capability": "network.streams.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stream.read",
+      "capability": "network.streams.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stream.manifest",
+      "capability": "network.streams.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stream.cancel",
+      "capability": "network.streams.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "stream.recordStart",
+      "capability": "network.streams.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "stream.recordStop",
+      "capability": "network.streams.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "stream.play",
+      "capability": "network.streams.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "stream.stop",
+      "capability": "network.streams.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "rtc.open",
+      "capability": "network.rtc.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "rtc.accept",
+      "capability": "network.rtc.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "rtc.close",
+      "capability": "network.rtc.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "rtc.signal",
+      "capability": "network.rtc.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "rtc.poll",
+      "capability": "network.rtc.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "rtc.authorize",
+      "capability": "network.rtc.v1",
+      "hostOnly": false
+    },
+    {
+      "operation": "rtc.captureStart",
+      "capability": "network.rtc.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "rtc.captureStop",
+      "capability": "network.rtc.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "rtc.connect",
+      "capability": "network.rtc.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "rtc.acceptPeer",
+      "capability": "network.rtc.v1",
+      "hostOnly": true
+    },
+    {
+      "operation": "rtc.closePeer",
+      "capability": "network.rtc.v1",
+      "hostOnly": true
+    }
+  ]
+}

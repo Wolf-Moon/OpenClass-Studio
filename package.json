@@ -1,0 +1,48 @@
+{
+  "name": "openclass-studio-classroom-flow",
+  "version": "0.9.0-dev.3",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check:authoring": "node scripts/check-authoring.mjs",
+    "build": "npm run build:io && node scripts/build-ai-docs.mjs && node scripts/sync-component-capture.mjs && tsc && vite build",
+    "start": "npm run build && electron .",
+    "test": "npm run build:io && playwright test",
+    "test:editor": "npm run build:io && playwright test --grep-invert Electron",
+    "format": "prettier --write src tests electron scripts *.ts *.json index.html",
+    "format:check": "prettier --check src tests electron scripts *.ts *.json index.html",
+    "build:io": "tsc -p tsconfig.io.json && node scripts/check-io-imports.mjs && node scripts/build-large-font-subset.mjs",
+    "package:win": "npm run build && node scripts/package-portable.mjs && node scripts/verify-portable.mjs",
+    "verify:package": "node scripts/verify-portable.mjs",
+    "test:network": "node --test tests/network-classroom.test.cjs tests/network-bridge.test.cjs tests/network-transfer.test.cjs tests/network-photo-wall.test.cjs",
+    "test:trace": "node --test tests/trace-contract.test.cjs tests/standalone-server.test.cjs",
+    "classroom": "electron . --classroom-host",
+    "classroom:standalone": "node electron/standalone-server.cjs",
+    "setup:fonts": "npm ci --prefix vendor/font-subset"
+  },
+  "keywords": [],
+  "author": "Tuckson_Moon",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "description": "Offline free-canvas teaching slides editor",
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^44.7.2",
+    "pannellum": "2.5.7",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "rolldown": "1.2.14"
+  },
+  "private": true,
+  "type": "module"
+}

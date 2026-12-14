@@ -1,0 +1,93 @@
+body {
+  font:
+    18px/1.6 system-ui,
+    sans-serif;
+  background: #eef3fa;
+  color: #1e293b;
+  margin: 0;
+}
+.trace-panel { margin-top: 24px; padding: 18px; border: 1px solid #cbd5e1; border-radius: 14px; background: #f8fafc; }
+.trace-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: 12px; background: white; border: 1px solid #dbe3ed; border-radius: 8px; }
+.trace-panel input[type='checkbox'] { display: inline-block; width: 20px; height: 20px; margin: 0 10px 0 0; vertical-align: middle; }
+main {
+  max-width: 660px;
+  margin: 32px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+}
+label {
+  display: block;
+  margin: 16px 0;
+}
+#shared-activities input[type='radio'],
+#shared-activities input[type='checkbox'] {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+}
+#shared-activities fieldset {
+  border: 1px solid #d1dceb;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #9caec5;
+  border-radius: 6px;
+}
+button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #245aa3;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+}
+li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+#status {
+  color: #475569;
+}
+@media (max-width: 700px) {
+  main {
+    margin: 12px;
+  }
+}
+
+#photo-section {
+  border: 1px solid #c6d6eb;
+  background: #f5f8fd;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+#photo-status {
+  overflow-wrap: anywhere;
+}
+
+#live-preview{width:100%;max-height:320px;object-fit:contain;background:#142236} #live-audio{width:20px;height:20px;display:inline-block;margin-left:12px} #live-section button{margin:6px} #live-status{white-space:pre-wrap}
+
+body.reading-flow main { max-width: none; margin: 0; padding: 4px 8px 16px; }
+body.reading-flow main > h1 { display: none; }
+body.reading-flow main > #status { margin: 0; font-size: 12px; }
+#student-flow header { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+#student-flow h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; margin: 0; }
+#student-flow select { width: auto; max-width: 65%; padding: 5px 8px; font-size: 16px; }
+#student-flow select[hidden], #student-flow p:empty { display: none; }
+#student-flow p { margin: 4px 0; font-size: 14px; }

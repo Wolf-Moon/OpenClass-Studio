@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenClass 课堂服务</title>
+<link rel="stylesheet" href="student.css">
+<link rel="stylesheet" href="host.css">
+<script defer src="host.js"></script>
+<script defer src="website-author.js"></script>
+<script defer src="host-navigation.js"></script>
+</head>
+<body class="server-admin">
+<main>
+<h1>OpenClass 课堂服务</h1>
+<p>此窗口只提供本机服务，不打开课件编辑器，也不会自动开启课堂。</p>
+<section id="server-connect">
+<h2>连接课件</h2>
+<ol><li>打开导出的 HTML 课件。</li><li>点击课件放映栏中的“联网课堂”。</li><li>粘贴教师连接码，然后在课件中开启课堂、展示学生二维码。</li></ol><button id="open">选择 HTML 课件并复制连接码</button> <button id="copy">复制教师连接码</button>
+<p id="status" role="status">请保持此窗口开启。关闭服务会结束课堂并清空本次记录。</p></section>
+<section id="server-roster">
+<h2>学生与分组</h2>
+<p>默认每位学生独立成组。输入相同小组名可合并分组；断联15秒后可清除学生。清除后旧身份失效，允许重新加入。</p>
+<p id="roster-status"></p><div id="roster"></div><datalist id="group-names"></datalist></section>
+<section id="server-model">
+<h2>课堂大模型设置</h2>
+<p>仅保存在本机加密配置中，不写入课件。与编辑器的模型配置共用。教师发送问题时，授权的学生提交和课件数据会发给这里配置的模型服务。</p><label>服务地址<input id="ai-endpoint" type="url"></label><label>模型名称<input id="ai-model"></label><label>API Key（留空保留）<input id="ai-key" type="password" autocomplete="off"></label><label>默认系统提示词<textarea id="ai-system-prompt" rows="5" maxlength="8000"></textarea></label><button id="ai-save">保存模型配置</button>
+<p id="ai-status" role="status"></p></section></main>
+<nav aria-label="功能导航" hidden><strong>功能导航</strong></nav>
+</body></html>

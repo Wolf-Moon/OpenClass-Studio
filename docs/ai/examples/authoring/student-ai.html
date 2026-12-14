@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>body{font:16px system-ui;color:#163557}label{display:block;margin:8px 0}button,textarea,select{font:inherit}pre{white-space:pre-wrap}</style>
+<h2>本组 AI 能力测试</h2>
+<label>能力 <select id="cap"><option value="text">文本理解</option><option value="vision">看图描述</option><option value="ocr">识别文字</option><option value="asr">录音转文字</option><option value="tts">文字朗读</option></select></label>
+<label>问题或要朗读的文字 <textarea id="promptText">蓝色水杯，杯盖有一只小熊。请提取寻找线索。</textarea></label>
+<label>图片或短录音 <input type="file" id="media" accept="image/*,audio/*"></label>
+<button id="go">开始测试</button> <button id="read">查看本组记录</button>
+<pre id="result" role="status"></pre><audio id="sound" controls hidden></audio>
+<script>
+(async()=>{
+ const el=id=>document.getElementById(id),out=el('result');
+ const {parameters}=await OpenClass.request('context'),id=parameters.activityId;
+ const net=(operation,payload={})=>OpenClass.request('network',{operation,payload:{...payload,id}});
+ const states={queued:'排队中',running:'处理中',succeeded:'成功',failed:'失败'};
+ async function show(){
+   const {runId}=await net('activity.read');
+   const jobs=await net('activity.aiList',{runId});
+   out.textContent=jobs.length?'':'本组还没有任务';
+   el('sound').hidden=true;
+   for(const j of jobs.slice(-5)){
+     const r=await net('activity.aiRead',{runId,requestId:j.requestId});
+     out.textContent+=[r.capability,states[r.status],r.result?.text||r.error||''].join(' · ')+'\n';
+     if(r.result?.audio){el('sound').src=r.result.audio;el('sound').hidden=false;}
+   }
+ }
+ el('read').onclick=()=>show().catch(e=>out.textContent=e.message);
+ el('go').onclick=async()=>{
+   el('go').disabled=true;
+   try{
+     const {runId,aiAllowed}=await net('activity.read'),capability=el('cap').value;
+     if(!aiAllowed?.includes(capability))throw Error('请教师先在课堂管理页授权本活动');
+     const p={runId,capability,requestId:'test-'+Date.now()+'-'+Math.random().toString(36).slice(2),text:el('promptText').value};
+     if(['asr','ocr','vision'].includes(capability)){
+       const file=el('media').files[0];if(!file)throw Error('请选择一张照片或一段录音');
+       p.fileId=(await OpenClass.request('ai.upload',{file})).id;
+     }
+     await net('activity.aiStart',p);
+     for(let i=0;i<120;i++){const j=await net('activity.aiRead',p);if(['succeeded','failed'].includes(j.status))break;out.textContent=states[j.status];await new Promise(r=>setTimeout(r,1500));}
+     await show();
+   }catch(e){out.textContent=e.message;}finally{el('go').disabled=false;}
+ };
+ await show();
+})().catch(e=>document.getElementById('result').textContent=e.message);
+</script></html>
