@@ -2,7 +2,11 @@
 
 在 Windows 上制作可互动、可离线放映的课件。用文字、图形、音视频、全景和 3D 模型组织页面，配合动画、触发和网页组件设计课堂活动。
 
-**只带 HTML 课件去教室，想让学生扫码参与？** 在教师电脑上运行 [OpenClass Server 单文件版（Windows 64 位，约 37 MiB）](https://github.com/Wolf-Moon/OpenClass-Server/releases/download/v0.9.0-dev.3/OpenClass-Server-0.9.0-dev.3-win-x64.exe)，无需安装 Studio。复制管理页的教师连接码，在同一台电脑打开课件，进入 **联网课堂**，粘贴连接码，点 **连接本机课堂服务** → **开启课堂**。详见 [第一次开课](https://github.com/Wolf-Moon/OpenClass-Server#第一次开课)。
+**只带 HTML 课件去教室，想让学生扫码参与？** 在教师电脑上运行 OpenClass Server 单文件版（Windows 64 位，约 37 MiB），无需安装 Studio。
+
+[国内下载 EXE（CNB）](https://cnb.cool/Haigetsuwang/OpenClass-Studio/-/releases/download/v0.9.0-dev.3/OpenClass-Server-0.9.0-dev.3-win-x64.exe) · [GitHub 下载 EXE](https://github.com/Wolf-Moon/OpenClass-Server/releases/download/v0.9.0-dev.3/OpenClass-Server-0.9.0-dev.3-win-x64.exe) · [第一次开课](https://github.com/Wolf-Moon/OpenClass-Server#第一次开课)
+
+复制管理页的教师连接码，在同一台电脑打开课件，进入 **联网课堂**，粘贴连接码，点 **连接本机课堂服务** → **开启课堂**。
 
 ## 教师第一次使用
 
